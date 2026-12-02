@@ -20,7 +20,9 @@ from urllib.parse import urlparse
 
 import requests
 
-TOKEN = os.environ["SLACK_BOT_TOKEN"]
+from slack_api import slack
+
+os.environ["SLACK_BOT_TOKEN"]  # fail fast if missing; used by slack_api.slack()
 def parse_channels(raw):
     """'C012ABC:papers,C034DEF:resources' -> {id: page}. Keeps only characters a Slack ID / page
     slug can contain, so stray quotes, spaces, or invisible characters picked up when copying
@@ -39,7 +41,6 @@ def parse_channels(raw):
 CHANNELS = parse_channels(os.environ["CHANNELS"])
 DATA = Path("data/archive.json")
 DOCS = Path("docs")
-HEADERS = {"Authorization": f"Bearer {TOKEN}"}
 UA = "slack-research-archiver/1.0"
 # Bump when enrich() improves; entries with an older version get their metadata refreshed once.
 META_VERSION = 2
@@ -49,20 +50,6 @@ DEBUG = os.environ.get("DEBUG", "").lower() in ("1", "true")
 SLACK_LINK = re.compile(r"<(https?://[^>|]+)(?:\|[^>]*)?>")
 DOI = re.compile(r"\b(10\.\d{4,9}/[^\s?#]+)", re.I)
 ARXIV = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", re.I)
-
-
-def slack(method, **params):
-    while True:
-        r = requests.get(f"https://slack.com/api/{method}", headers=HEADERS, params=params, timeout=30)
-        if r.status_code == 429:  # rate limited
-            wait = int(r.headers.get("Retry-After", 5))
-            print(f"  rate limited on {method}, retrying in {wait} s")
-            time.sleep(wait)
-            continue
-        j = r.json()
-        if not j.get("ok"):
-            raise RuntimeError(f"{method}: {j.get('error')}")
-        return j
 
 
 _users = {}

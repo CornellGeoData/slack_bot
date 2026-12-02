@@ -16,12 +16,21 @@ A Slack bot for a student earth science / engineering research team. Our workspa
   - `data/archive.json` is the source of truth: every entry, plus `last_run`.
   - `docs/<page>.md` is a Markdown table for each channel, newest first, one row per Slack message (its links grouped in one cell), served by GitHub Pages from `docs/`. `docs/index.md` links the pages.
 - The workflow commits changes to `data/` and `docs/` back to the repo.
+- `slack_api.py` holds the shared `slack()` helper (429 retries, `post=True` for form POSTs) and a tiny `.env` loader. Every script uses it.
+
+## Daily meteogram post (runs on the lab machine, not GitHub Actions)
+
+- `post_meteogram.py` uploads today's 12Z meteogram (`~/Desktop/downscaling/maps/meteograms/*_<UTC date>-12z.png`) to `#bot` with a caption.
+- It runs from the user's crontab at 9:45 local time (EST). The meteogram job starts at 9:30 but waits, sometimes for hours, for the HRRR 12Z run to be published, so the poster checks every 5 minutes and gives up at 15:00 (`--wait-until`).
+- Each image is posted once; the last posted filename is kept in `~/.local/state/slackbot/meteogram_last_posted`. The log is `~/.local/state/slackbot/meteogram_post.log`.
+- Config comes from `.env` next to the script (gitignored, `chmod 600`): `SLACK_BOT_TOKEN`, `METEOGRAM_CHANNEL` (channel ID), and optionally `METEOGRAM_DIR`.
+- Uploads use `files.getUploadURLExternal` + `files.completeUploadExternal` (`files.upload` is retired).
 
 ## Configuration
 
 - `SLACK_BOT_TOKEN` (repo secret): the `xoxb-` bot token.
 - `CHANNELS` (repo variable): `CHANNEL_ID:page_name` pairs separated by commas, e.g. `C012ABC:papers,C034DEF:resources`.
-- Bot token scopes: `channels:history`, `channels:read`, `users:read`. Private channels also need `groups:history` and `groups:read`.
+- Bot token scopes: `channels:history`, `channels:read`, `users:read`, and `files:write` for the meteogram post. Private channels also need `groups:history` and `groups:read`.
 - The bot has to be invited to every channel it reads (`/invite @AppName`).
 
 ## Running locally
