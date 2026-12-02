@@ -19,7 +19,6 @@ Usage:
 import argparse
 import json
 import os
-import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -32,7 +31,7 @@ from slack_api import load_env, slack
 HERE = Path(__file__).resolve().parent
 STATE_FILE = Path.home() / ".local/state/slackbot/meteogram_last_posted"
 POLL_SECONDS = 5 * 60
-NAME = re.compile(r"(?P<place>.+)_(?P<date>\d{4}-\d{2}-\d{2})-(?P<hour>\d{2})z\.png$")
+CAPTION = "Here's today's weather forecast!"
 
 
 def log(msg):
@@ -51,14 +50,6 @@ def finished_writing(path, settle=10):
     size = path.stat().st_size
     time.sleep(settle)
     return size > 0 and path.stat().st_size == size
-
-
-def caption(path):
-    if m := NAME.match(path.name):
-        place = m["place"].replace("_", " ").title()
-        day = datetime.strptime(m["date"], "%Y-%m-%d")
-        return f"{place} meteogram, HRRR {m['hour']}Z run, {day:%a %b} {day.day}"
-    return path.stem
 
 
 def upload(path, channel, comment):
@@ -104,7 +95,7 @@ def main():
         if not finished_writing(image):
             time.sleep(30)
 
-    comment = caption(image)
+    comment = CAPTION
     if args.dry_run:
         log(f"[dry run] would post {image} to {channel or '<METEOGRAM_CHANNEL>'} with: {comment!r}")
         return
