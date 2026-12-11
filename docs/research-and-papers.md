@@ -1,9 +1,10 @@
 # Research-And-Papers
 
-_Auto-generated from Slack. 10 links in 9 messages. Last updated 2026-12-10 22:36 UTC._
+_Auto-generated from Slack. 11 links in 10 messages. Last updated 2026-12-11 23:25 UTC._
 
 | Date | Link | Shared&nbsp;by | Note |
 |---|---|---|---|
+| 2026-12-11 | [Regional climate risk assessment from climate models using probabilistic machine learning](https://arxiv.org/pdf/2412.08079)<br><sub>Wan, Lopez-Gomez, Carver et al. · arXiv · 2024</sub> | Avinash Aravind | This was two weeks ago apparently but DeepMind came out with a ML model that generates higher-resolution output from low-resolution climate model simulations, mainly for looking at the statistics of extreme events under climate scenarios. Could be cool to look at, the code is open sourced on their github too |
 | 2026-12-03 | [Towards more performant regional ocean modeling on GPUs — \[C\]Worthy](https://www.cworthy.org/blog/towards-more-performant-regional-ocean-modeling-on-gpus)<br><sub>\[C\]Worthy</sub> | Orion Hoch | I think this is super interesting work |
 | 2026-11-28 | [Proving and Improving the Platonic Representation Hypothesis with JEPAs](https://arxiv.org/pdf/2610.39302)<br><sub>Balestriero, LeCun · arXiv · 2026</sub> | Jason Zhang | I didn’t read through all the math just skimmed the intro, but I think it’s pretty cool that you can, with some assumptions, prove that JEPA training (World models) have stronger gaurentees than next token prediction (LLMs) at having similar embedding for the same things when given different data formats or basically better contextual understanding. |
 | 2026-11-27 | [Cogentic: Multi-Agent Orchestration for Automated Proof Discovery](https://arxiv.org/abs/2609.40324)<br><sub>Cai, Gupta, Jiang et al. · arXiv · 2026</sub> | hendry | WE are proving pnp wit hthis |

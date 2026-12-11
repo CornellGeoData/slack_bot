@@ -1,5 +1,5 @@
 {
- "last_run": "1796942202.0591023",
+ "last_run": "1797031524.474707",
  "entries": [
   {
    "channel": "C0CJRSZ0420",
@@ -221,6 +221,21 @@
    "authors": "",
    "venue": "[C]Worthy",
    "year": "",
+   "meta_version": 2
+  },
+  {
+   "channel": "C0CJRSZ0420",
+   "page": "research-and-papers",
+   "url": "https://arxiv.org/pdf/2412.08079",
+   "ts": "1797027062.456649",
+   "date": "2026-12-11",
+   "user": "Avinash Aravind",
+   "note": "This was two weeks ago apparently but DeepMind came out with a ML model that generates higher-resolution output from low-resolution climate model simulations, mainly for looking at the statistics of extreme events under climate scenarios. Could be cool to look at, the code is open sourced on their github too",
+   "in_thread": false,
+   "title": "Regional climate risk assessment from climate models using probabilistic machine learning",
+   "authors": "Wan, Lopez-Gomez, Carver et al.",
+   "venue": "arXiv",
+   "year": "2024",
    "meta_version": 2
   }
  ]
