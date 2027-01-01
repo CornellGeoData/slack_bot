@@ -1,5 +1,5 @@
 {
- "last_run": "1798727326.2012043",
+ "last_run": "1798815315.2371106",
  "entries": [
   {
    "channel": "C0CJRSZ0420",
@@ -234,6 +234,36 @@
    "in_thread": false,
    "title": "Regional climate risk assessment from climate models using probabilistic machine learning",
    "authors": "Wan, Lopez-Gomez, Carver et al.",
+   "venue": "arXiv",
+   "year": "2024",
+   "meta_version": 2
+  },
+  {
+   "channel": "C0CKGJNB0D6",
+   "page": "datasets-and-resources",
+   "url": "https://github.com/apple-aiml-research/ml-depth-pro",
+   "ts": "1798747933.665419",
+   "date": "2026-12-31",
+   "user": "Lenny Metlitsky",
+   "note": "new repo about estimating depth from images, could be useful for tech and hexapod peeps, as well as any other project where lidar was considered!",
+   "in_thread": false,
+   "title": "GitHub - apple-aiml-research/ml-depth-pro: Depth Pro: Sharp Monocular Metric Depth in Less Than a Second.",
+   "authors": "",
+   "venue": "GitHub",
+   "year": "",
+   "meta_version": 2
+  },
+  {
+   "channel": "C0CKGJNB0D6",
+   "page": "datasets-and-resources",
+   "url": "https://arxiv.org/abs/2410.02073",
+   "ts": "1798747995.443759",
+   "date": "2026-12-31",
+   "user": "Lenny Metlitsky",
+   "note": "accompanying paper",
+   "in_thread": false,
+   "title": "Depth Pro: Sharp Monocular Metric Depth in Less Than a Second",
+   "authors": "Bochkovskii, Delaunoy, Germain et al.",
    "venue": "arXiv",
    "year": "2024",
    "meta_version": 2
